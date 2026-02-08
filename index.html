@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Neon Calculator</title>
+<style>
+/* Body + background */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    background: #0f0f15;
+    overflow: hidden;
+}
+
+body::before {
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: radial-gradient(circle, #00fff0, #0f0f15, #1a1a2e);
+    animation: bgMove 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes bgMove {
+    0%{background-position:0 0;}
+    50%{background-position:100% 100%;}
+    100%{background-position:0 0;}
+}
+
+/* Calculator container */
+.calculator {
+    backdrop-filter: blur(20px);
+    background: rgba(20, 20, 30, 0.4);
+    border-radius: 25px;
+    padding: 30px;
+    width: 300px;
+    box-shadow: 0 0 40px rgba(0,255,255,0.5),
+                inset 0 0 15px rgba(0,255,255,0.2);
+    animation: floatIn 1s ease;
+}
+
+@keyframes floatIn {
+    from { transform: scale(0.8) translateY(50px); opacity:0; }
+    to { transform: scale(1) translateY(0); opacity:1; }
+}
+
+/* Display */
+#display {
+    width: 100%;
+    height: 60px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    border: none;
+    color: #0ff;
+    font-size: 26px;
+    text-align: right;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px #0ff, inset 0 0 10px #0ff;
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { box-shadow: 0 0 15px #0ff, inset 0 0 8px #0ff; }
+    to   { box-shadow: 0 0 35px #0ff, inset 0 0 15px #0ff; }
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* Buttons */
+button {
+    position: relative;
+    overflow: hidden;
+    height: 60px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(145deg,#111,#222);
+    box-shadow: 0 6px 15px rgba(0,255,255,0.3), inset 0 0 2px #0ff;
+    transition: 0.2s;
+}
+
+/* Neon Hover Effect */
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 25px #0ff, inset 0 0 15px #0ff;
+}
+
+/* Press effect */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Ripple effect */
+button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,255,255,0.6) 10%, transparent 11%);
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.6s;
+}
+button:active::after {
+    transform: scale(3);
+    opacity: 1;
+    transition: 0s;
+}
+
+/* Operator buttons */
+.operator {
+    background: linear-gradient(145deg, #ff0099, #ff7700);
+    box-shadow: 0 0 20px #ff0099;
+}
+.operator:hover {
+    box-shadow: 0 0 40px #ff0099;
+}
+
+/* Clear button */
+.clear {
+    grid-column: span 4;
+    background: linear-gradient(145deg, #ff1744, #b00020);
+    box-shadow: 0 0 20px #ff1744;
+}
+
+/* Error shake */
+.shake {
+    animation: shake 0.35s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()">CLEAR</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function appendValue(val){
+    display.value += val;
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    } catch {
+        display.classList.add("shake");
+        display.value = "ERROR";
+        setTimeout(()=> display.classList.remove("shake"),350);
+    }
+}
+
+function clearDisplay(){
+    display.value="";
+}
+</script>
+</body>
+</html>
